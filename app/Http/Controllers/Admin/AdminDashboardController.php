@@ -121,8 +121,8 @@ class AdminDashboardController extends Controller
             'ajakan_4_title' => $allSettings['ajakan_4_title'] ?? 'Hadir Tepat Waktu di TPS (07.00 - 13.00 WIB)',
             'ajakan_4_desc' => $allSettings['ajakan_4_desc'] ?? 'Bawalah dokumen resmi (e-KTP asli / Surat Keterangan dan Surat Pemberitahuan/Model C6). Gunakan hak suaramu dan celupkan jari ke tinta!',
             'tata_nilai_netralitas' => $allSettings['tata_nilai_netralitas'] ?? 'Panitia Pemilihan Kepala Desa (P2KD) Gunungjaya netral, tidak berpihak kepada siapapun, dan mengabdi untuk kemaslahatan masyarakat desa.',
-            'data_phase' => $allSettings['data_phase'] ?? 'DPS',
-            'pengumuman' => $allSettings['pengumuman'] ?? 'Pengecekan DPS Online telah dibuka. Pastikan NIK Anda terdaftar!',
+            'data_phase' => $allSettings['data_phase'] ?? 'DPT',
+            'pengumuman' => $allSettings['pengumuman'] ?? 'Portal Data Pemilih Tetap (DPT) Pilkades Gunungjaya telah resmi ditetapkan. Pastikan data hak suara Anda telah tercatat!',
         ];
 
         $rawHeaderCount = AppSetting::get('last_import_header_count');

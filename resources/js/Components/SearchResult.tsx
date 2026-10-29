@@ -51,7 +51,7 @@ export const SearchResult: React.FC<SearchResultProps> = ({
               </div>
 
               <div className="px-3.5 py-1.5 bg-white text-[#46A302] rounded-xl text-xs font-black uppercase tracking-wider text-center shrink-0 shadow-xs">
-                DPS PILKADES 2026
+                {phase.code} PILKADES 2026
               </div>
             </div>
 
@@ -61,13 +61,13 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                 {/* No DPT */}
                 <div className="p-4 rounded-2xl bg-[#EBF7FD] border-2 border-b-4 border-[#1CB0F6]/40">
                   <span className="text-[11px] font-black uppercase tracking-wider text-[#1899D6] block mb-1">
-                    Nomor DPT
+                    Nomor Urut DPT
                   </span>
                   <p className="text-2xl font-black font-mono text-slate-900">
                     No. {result.no_dpt ? String(result.no_dpt) : '-'}
                   </p>
                   <span className="text-[10px] text-slate-500 font-medium">
-                    Nomor urut resmi pemilih di DPS
+                    Nomor urut resmi pemilih di {phase.code}
                   </span>
                 </div>
 
@@ -173,7 +173,7 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                     <span className="text-xs font-bold text-[#46A302]">Mantap Sedulur!</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                    Data hak suara Anda sudah tercatat di DPS. Jangan lupa hadir di <strong>{result.tps}</strong> pada hari pemilihan nanti!
+                    Data hak suara Anda sudah tercatat resmi di <strong>{phase.fullName}</strong>. Data ini telah final dan disahkan. Jangan lupa hadir di <strong>{result.tps}</strong> pada hari pemilihan nanti!
                   </p>
                 </div>
               </div>
@@ -192,7 +192,7 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                 <div className="flex flex-col sm:flex-row items-center gap-2 w-full sm:w-auto">
                   <a
                     href={`https://wa.me/?text=${encodeURIComponent(
-                      `Halo, saya telah mengecek data DPS Pilkades Desa Gunungjaya 2026. Nama: ${result.nama} (No. DPT: ${result.no_dpt ? `#${result.no_dpt}` : '-'}) terdaftar di ${result.tps}, Dusun: ${result.dusun}. Ayo cek hak pilih Anda di portal resmi Pilkades Gunungjaya!`
+                      `Halo, saya telah mengecek data ${phase.fullName} Pilkades Desa Gunungjaya 2026. Nama: ${result.nama} (No. DPT: ${result.no_dpt ? `#${result.no_dpt}` : '-'}) terdaftar di ${result.tps}, Dusun: ${result.dusun}. Ayo cek hak pilih Anda di portal resmi Pilkades Gunungjaya!`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -204,7 +204,7 @@ export const SearchResult: React.FC<SearchResultProps> = ({
 
                   <a
                     href={`https://wa.me/${(config.whatsapp_panitia || '').replace(/\D/g, '')}?text=${encodeURIComponent(
-                      `Halo Panitia Pilkades Gunungjaya, saya ingin bertanya seputar data DPS: ${result.nama} (${result.nik_masked})`
+                      `Halo Panitia Pilkades Gunungjaya, saya ingin bertanya seputar data ${phase.code}: ${result.nama} (${result.nik_masked})`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -218,38 +218,38 @@ export const SearchResult: React.FC<SearchResultProps> = ({
             </div>
           </div>
         ) : (
-          /* ================= DATA TIDAK DITEMUKAN (DUOLINGO YELLOW / RED THEME) ================= */
+          /* ================= DATA TIDAK DITEMUKAN (DPT FINAL THEME) ================= */
           <div className="bg-white border-2 border-b-4 border-slate-200 rounded-3xl overflow-hidden shadow-sm">
             {/* Header Badge */}
-            <div className="bg-[#FF9600] border-b-4 border-[#E07700] text-white p-5 sm:p-6 flex items-center gap-4">
+            <div className="bg-[#EF4444] border-b-4 border-[#DC2626] text-white p-5 sm:p-6 flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-white/20 border-2 border-white/30 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-7 h-7 text-white" />
               </div>
               <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-amber-100 block">
-                  Hasil Pengecekan DPS
+                <span className="text-[11px] font-black uppercase tracking-wider text-red-100 block">
+                  Hasil Pengecekan {phase.code}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black tracking-tight">
-                  DATA BELUM DITEMUKAN
+                  NIK TIDAK DITEMUKAN DALAM DPT
                 </h3>
               </div>
             </div>
 
             {/* Information */}
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="p-4 bg-[#FFF5D1] border-2 border-[#FFC800] rounded-2xl text-slate-800 text-sm leading-relaxed font-medium">
-                <p className="font-extrabold text-[#E07700] mb-1">
-                  NIK yang Anda masukkan belum tercatat dalam database DPS pada portal ini.
+              <div className="p-4 bg-[#FFF5F5] border-2 border-[#FEB2B2] rounded-2xl text-slate-800 text-sm leading-relaxed font-medium space-y-2">
+                <p className="font-extrabold text-[#DC2626]">
+                  NIK yang Anda masukkan tidak tercatat dalam salinan Daftar Pemilih Tetap (DPT) Pilkades Desa Gunungjaya.
                 </p>
                 <p className="text-xs sm:text-sm text-slate-700">
-                  Apabila Anda adalah warga Desa Gunungjaya yang memenuhi syarat sebagai pemilih namun belum terdaftar, Anda dapat mengajukan tanggapan masyarakat ke Panitia Pilkades.
+                  Data pemilih pada portal ini merupakan <strong>Daftar Pemilih Tetap (DPT)</strong> yang telah <strong>ditetapkan secara resmi dan bersifat final</strong>. Dengan telah ditetapkannya DPT, data pemilih <strong>sudah tidak dapat diubah, ditambah, maupun didaftarkan baru lagi</strong>.
                 </p>
               </div>
 
               {/* Langkah Klarifikasi */}
               <div className="space-y-3">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-500">
-                  Langkah yang Perlu Dilakukan:
+                  Petunjuk & Penjelasan:
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                   <li className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -257,30 +257,30 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                       1
                     </span>
                     <span>
-                      Pastikan 16 digit NIK yang Anda masukkan sudah sama persis dengan e-KTP atau Kartu Keluarga asli.
+                      <strong>Periksa Kembali Penulisan NIK:</strong> Pastikan 16 digit angka yang Anda masukkan tidak ada kesalahan ketik dan sesuai dengan e-KTP atau Kartu Keluarga resmi.
                     </span>
                   </li>
                   <li className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <span className="w-6 h-6 rounded-lg bg-[#58CC02] text-white font-black text-xs flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#EF4444] text-white font-black text-xs flex items-center justify-center shrink-0">
                       2
                     </span>
                     <span>
-                      Pastikan syarat pemilih terpenuhi: warga Desa Gunungjaya, berusia minimal 17 tahun atau sudah/pernah kawin.
+                      <strong>Tahapan Penetapan DPT Telah Ditutup:</strong> Berdasarkan peraturan Pilkades, pemilih yang belum terdaftar saat penetapan DPT sudah tidak dapat dimasukkan ke dalam daftar pemilih tambahan/baru.
                     </span>
                   </li>
                   <li className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <span className="w-6 h-6 rounded-lg bg-[#FF9600] text-white font-black text-xs flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[#64748B] text-white font-black text-xs flex items-center justify-center shrink-0">
                       3
                     </span>
                     <span>
-                      Hubungi Sekretariat Panitia (P2KD) Gunungjaya dengan membawa e-KTP dan KK agar dimasukkan ke dalam daftar pemilih.
+                      <strong>Konsultasi ke Panitia Pilkades (P2KD):</strong> Apabila memerlukan informasi lebih lanjut mengenai status administrasi kependudukan Anda, silakan hubungi Panitia Pemilihan Kepala Desa Gunungjaya.
                     </span>
                   </li>
                 </ul>
               </div>
 
               {/* Panduan Maskot */}
-              <div className="p-4 rounded-2xl bg-[#DDF4FF] border-2 border-[#1CB0F6]/40 flex items-center gap-4">
+              <div className="p-4 rounded-2xl bg-[#FFF8E6] border-2 border-[#FFD666] flex items-center gap-4">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 flex items-center justify-center">
                   <img
                     src={mascotSrc || DEFAULT_MASCOT_GLAWU}
@@ -290,14 +290,14 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                 </div>
                 <div className="text-left space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="px-2.5 py-0.5 rounded-lg bg-[#1CB0F6] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-[#D97706] text-white text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
                       <Info className="w-3 h-3" />
-                      Tips Dari {config.mascot_name || 'Glawu'}
+                      Informasi Dari {config.mascot_name || 'Glawu'}
                     </span>
-                    <span className="text-xs font-bold text-[#1899D6]">Aja Kuwatir!</span>
+                    <span className="text-xs font-bold text-amber-700">DPT Sudah Final</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-                    Tahapan data saat ini adalah <strong>{phase.fullName}</strong>{phase.code === 'DPS' ? ', sehingga masih terbuka masa tanggapan dan sanggahan masyarakat' : ''}. Silakan klik tombol di bawah untuk melapor kepada panitia!
+                    Tahapan data saat ini adalah <strong>{phase.fullName}</strong> yang telah resmi ditetapkan oleh P2KD. Karena data sudah dikunci secara sah, panitia tidak lagi menerima pendaftaran pemilih baru.
                   </p>
                 </div>
               </div>
@@ -310,19 +310,19 @@ export const SearchResult: React.FC<SearchResultProps> = ({
                   className="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-700 font-black rounded-2xl text-xs sm:text-sm uppercase tracking-wider transition-all border-2 border-b-4 border-slate-200 active:border-b-2 active:translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  <span>Cek NIK Lain</span>
+                  <span>Coba Cek NIK Lain</span>
                 </button>
 
                 <a
                   href={`https://wa.me/${(config.whatsapp_panitia || '').replace(/\D/g, '')}?text=${encodeURIComponent(
-                    'Halo Panitia Pilkades Gunungjaya, NIK saya tidak ditemukan dalam pengecekan DPS online. Mohon bantuan konfirmasi data hak pilih saya.'
+                    'Halo Panitia Pilkades Gunungjaya, NIK saya tidak ditemukan dalam pengecekan DPT online. Mohon informasi terkait penetapan DPT Pilkades Gunungjaya.'
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-3.5 bg-[#58CC02] hover:bg-[#50b802] text-white font-black rounded-2xl text-xs sm:text-sm uppercase tracking-wider transition-all border-b-4 border-[#46A302] active:border-b-0 active:translate-y-1 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-black rounded-2xl text-xs sm:text-sm uppercase tracking-wider transition-all border-b-4 border-slate-950 active:border-b-0 active:translate-y-1 flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>Hubungi Panitia WhatsApp</span>
+                  <span>Hubungi Panitia (P2KD)</span>
                 </a>
               </div>
             </div>

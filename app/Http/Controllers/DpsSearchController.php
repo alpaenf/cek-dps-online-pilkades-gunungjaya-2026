@@ -31,8 +31,8 @@ class DpsSearchController extends Controller
             'kontak_panitia' => $settings['kontak_panitia'] ?? 'Panitia Pemilihan Kepala Desa (P2KD) Gunungjaya',
             'whatsapp_panitia' => $settings['whatsapp_panitia'] ?? '6285226123456',
             'alamat_sekretariat' => $settings['alamat_sekretariat'] ?? 'Sekretariat P2KD - Balai Desa Gunungjaya',
-            'pengumuman' => $settings['pengumuman'] ?? 'Pengecekan DPS Online telah dibuka. Pastikan NIK Anda terdaftar!',
-            'dataPhase' => $settings['data_phase'] ?? 'DPS',
+            'pengumuman' => $settings['pengumuman'] ?? 'Portal Data Pemilih Tetap (DPT) Pilkades Gunungjaya telah resmi ditetapkan. Pastikan data hak suara Anda telah tercatat!',
+            'dataPhase' => $settings['data_phase'] ?? 'DPT',
             'votingHours' => $settings['voting_hours'] ?? '07.00 - 13.00 WIB',
             'mascot_name' => $settings['mascot_name'] ?? 'Si Glawu',
             'mascot_image' => $settings['mascot_image'] ?? null,
@@ -42,7 +42,7 @@ class DpsSearchController extends Controller
             'mascot_desc' => $settings['mascot_desc'] ?? 'Karakter sahabat pemilih yang ceria, berwibawa, dan sarat kearifan lokal. GLAWU hadir mengajak seluruh warga Desa Gunungjaya mewujudkan Pilkades yang aman, damai, bermartabat, dan tanpa politik uang.',
             'mascot_slogan' => $settings['mascot_slogan'] ?? '“Gunungjaya Guyub Rukun, Sukseskan Pilkades Bersama Glawu!”',
             'mascot_speeches' => ! empty($settings['mascot_speeches']) ? json_decode($settings['mascot_speeches'], true) : [
-                '“Sugeng rawuh sedulur sedaya! Aja lali cek DPS-mu ya, sak swaramu nemtokake masa depan Desa Gunungjaya!”',
+                '“Sugeng rawuh sedulur sedaya! Aja lali cek DPT-mu ya, sak swaramu nemtokake masa depan Desa Gunungjaya!”',
                 '“Beda pilihan kuwi lumrah lan wajar, sing penting paseduluran lan keguyuban tetep dijaga!”',
                 '“Tolak Serangan Fajar & Politik Uang! Pilih pemimpin nganggo ati nurani sing resik.”',
                 '“Tanggal pencoblosan teka gasik neng TPS jam 07.00 - 13.00 WIB, nggawa e-KTP ya Lur!”',
@@ -196,7 +196,7 @@ class DpsSearchController extends Controller
         if (! $voter) {
             return response()->json([
                 'found' => false,
-                'message' => 'Data NIK tidak ditemukan dalam DPS/DPT. Silakan ajukan tanggapan/sanggahan atau hubungi Panitia.',
+                'message' => 'Data NIK tidak ditemukan dalam Daftar Pemilih Tetap (DPT). Data DPT telah resmi ditetapkan dan tidak dapat diubah atau ditambah pemilih baru lagi.',
             ]);
         }
 
@@ -211,7 +211,7 @@ class DpsSearchController extends Controller
             'tps' => $voter->tps ? $voter->tps->nomor_tps : "TPS {$voter->tps_id}",
             'nama_tps' => $voter->tps ? $voter->tps->nama_lokasi : '',
             'alamat_tps' => $voter->tps ? $voter->tps->alamat : '',
-            'status' => $voter->status ?? 'TERDAFTAR DALAM DPS',
+            'status' => $voter->status ?? 'TERDAFTAR DALAM DPT',
             'jenis_kelamin' => $voter->jenis_kelamin,
             'keterangan' => $voter->keterangan ?? '-',
         ]);

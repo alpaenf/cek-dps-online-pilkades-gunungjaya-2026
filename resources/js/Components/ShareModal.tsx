@@ -58,7 +58,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">
-                Bagikan Layanan Cek DPS
+                Bagikan Layanan Cek {phase.code}
               </h3>
               <p className="text-xs text-slate-500 font-medium">
                 Ajak keluarga & tetangga periksa hak suara

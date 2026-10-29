@@ -9,6 +9,7 @@ import { GoogleSheetGuideModal } from '@/Components/GoogleSheetGuideModal';
 import { RecapManagerModal } from '@/Components/RecapManagerModal';
 import { DuolingoSplashScreen } from '@/Components/DuolingoSplashScreen';
 import { ShareModal } from '@/Components/ShareModal';
+import { DptAnnouncementModal } from '@/Components/DptAnnouncementModal';
 import { WatermarkBackground } from '@/Components/WatermarkBackground';
 import { Footer } from '@/Components/Footer';
 import { MascotGlawuSection } from '@/Components/MascotGlawuSection';
@@ -287,6 +288,12 @@ export default function Home({
       <ShareModal
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
+        config={config}
+        mascotSrc={mascotSrc}
+      />
+
+      {/* Pop-up Pengumuman Resmi DPT */}
+      <DptAnnouncementModal
         config={config}
         mascotSrc={mascotSrc}
       />

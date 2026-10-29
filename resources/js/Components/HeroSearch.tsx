@@ -366,7 +366,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           <span>Keamanan Data Pribadi: NIK ter-masking otomatis demi perlindungan privasi warga.</span>
         </div>
 
-        {/* Rekapitulasi Keseluruhan Data DPS Pemilih */}
+        {/* Rekapitulasi Keseluruhan Data DPT Pemilih */}
         <DpsRecapSection
           recapData={recapData || DEFAULT_DPS_RECAP}
           tpsList={tpsList}
@@ -375,6 +375,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           namaKabupaten={config?.kabupaten}
           isAdmin={isAdmin}
           onOpenEditRecap={onOpenEditRecap}
+          dataPhase={config?.dataPhase}
         />
       </div>
     </section>

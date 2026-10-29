@@ -37,7 +37,8 @@ class PilkadesSeeder extends Seeder
             'kontak_panitia' => 'Panitia Pemilihan Kepala Desa (P2KD) Gunungjaya',
             'whatsapp_panitia' => '6285226123456',
             'alamat_sekretariat' => 'Sekretariat P2KD - Balai Desa Gunungjaya, Jl. Raya Gunungjaya No. 01, Kec. Belik, Kab. Pemalang, Jawa Tengah 52356',
-            'pengumuman' => 'Pengecekan DPS Online telah dibuka. Pastikan NIK Anda terdaftar sebelum hari H pemilihan!',
+            'pengumuman' => 'Portal Data Pemilih Tetap (DPT) Pilkades Gunungjaya telah resmi ditetapkan. Pastikan data hak suara Anda telah tercatat!',
+            'data_phase' => 'DPT',
             'is_announcement_active' => '1',
         ];
 

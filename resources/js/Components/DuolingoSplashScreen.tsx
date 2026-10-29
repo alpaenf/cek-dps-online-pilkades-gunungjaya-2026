@@ -35,7 +35,7 @@ export const DuolingoSplashScreen: React.FC<DuolingoSplashScreenProps> = ({
     // Stage 1: Progress cepat
     const t1 = setTimeout(() => {
       setProgress(75);
-      setStatusText('Menyiapkan layanan DPS...');
+      setStatusText('Menyiapkan data DPT...');
     }, 150);
 
     // Stage 2: Selesai 100%

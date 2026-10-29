@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { Users, CheckCircle2, ChevronDown, ChevronUp, MapPin, Database, Award, Edit3, BarChart3, User } from 'lucide-react';
-import { DpsRecapData, TpsItem } from '../types/pilkades';
+import { DpsRecapData, TpsItem, getPhaseInfo } from '../types/pilkades';
 import { applyTpsLocationsToRecap } from '../data/dpsRecapData';
 
 interface DpsRecapSectionProps {
@@ -12,6 +12,7 @@ interface DpsRecapSectionProps {
   namaKabupaten?: string;
   isAdmin?: boolean;
   onOpenEditRecap?: () => void;
+  dataPhase?: string;
 }
 
 export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
@@ -21,8 +22,10 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
   namaKecamatan = 'Belik',
   namaKabupaten = 'Pemalang',
   isAdmin = false,
-  onOpenEditRecap
+  onOpenEditRecap,
+  dataPhase
 }) => {
+  const phase = getPhaseInfo(dataPhase || 'DPT');
   const [isTableExpanded, setIsTableExpanded] = useState(true);
 
   const emptyRecap: DpsRecapData = {
@@ -55,11 +58,11 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
                 Rekapitulasi Resmi
               </span>
               <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
-                Tahapan DPS 2026
+                Tahapan {phase.code} 2026
               </span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Rekapitulasi Data Pemilih Sementara (DPS)
+              Rekapitulasi {phase.fullName}
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
               Desa {namaDesa}, Kec. {namaKecamatan}, Kab. {namaKabupaten} • Tersebar di 5 TPS
@@ -80,11 +83,11 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
 
         {/* 3 Main Stat Metric Cards (Duolingo Tactile 3D Cards) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-          {/* 1. Total DPS */}
+          {/* 1. Total DPT */}
           <div className="bg-[#E5F9D2]/40 border-2 border-b-4 border-[#58CC02] p-5 rounded-3xl">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-black uppercase tracking-wider text-[#46A302]">
-                Total DPS Terdaftar
+                Total {phase.code} Terdaftar
               </span>
               <div className="w-9 h-9 rounded-2xl bg-[#58CC02] text-white flex items-center justify-center shadow-xs">
                 <Users className="w-5 h-5" />
@@ -151,7 +154,7 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
             <div className="flex items-center justify-between">
               <h4 className="text-xs sm:text-sm font-black text-slate-700 uppercase tracking-wider flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-[#1CB0F6]" />
-                <span>Rincian DPS Terdaftar Per Lokasi TPS</span>
+                <span>Rincian {phase.code} Terdaftar Per Lokasi TPS</span>
               </h4>
               <span className="text-xs font-bold text-slate-400">Total 5 TPS</span>
             </div>
@@ -165,7 +168,7 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
                     <th className="py-3.5 px-5">Nama Lokasi TPS & Dusun</th>
                     <th className="py-3.5 px-5 text-center text-[#1899D6]">Laki-laki</th>
                     <th className="py-3.5 px-5 text-center text-[#E07700]">Perempuan</th>
-                    <th className="py-3.5 px-5 text-right text-[#46A302]">Total DPS</th>
+                    <th className="py-3.5 px-5 text-right text-[#46A302]">Total {phase.code}</th>
                     <th className="py-3.5 px-5 text-right text-slate-500">Proporsi</th>
                   </tr>
                 </thead>
@@ -286,7 +289,7 @@ export const DpsRecapSection: React.FC<DpsRecapSectionProps> = ({
             <span>Rekapitulasi resmi Panitia Pemilihan Kepala Desa (P2KD) Gunungjaya Tahun 2026.</span>
           </div>
           <span className="font-bold text-slate-500">
-            Diperbarui: {currentRecap.lastUpdated || 'Tahapan DPS 2026'}
+            Diperbarui: {currentRecap.lastUpdated || `Tahapan ${phase.code} 2026`}
           </span>
         </div>
       </div>

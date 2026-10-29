@@ -52,7 +52,7 @@ export const TpsInformation: React.FC<TpsInformationProps> = ({ tpsList, config,
               className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-700 border-2 border-b-4 border-slate-200 active:border-b-2 active:translate-y-0.5 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all cursor-pointer shadow-xs"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Kembali ke Cek DPS</span>
+              <span>Kembali ke Cek {phase.code}</span>
             </button>
           </div>
         )}
